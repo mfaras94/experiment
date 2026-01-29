@@ -1,0 +1,18 @@
+.codewell-container {
+  width: 300px;
+  margin: 200px auto; /* to give some scroll space */
+}
+
+.codewell-border {
+  width: 100%;
+  height: auto;
+}
+
+.border-rect {
+  fill: none;
+  stroke: #4f746e; /* border color */
+  stroke-width: 3;
+  stroke-dasharray: 520; /* total perimeter of the rect */
+  stroke-dashoffset: 520; /* start hidden */
+  transition: stroke-dashoffset 0.2s linear;
+}

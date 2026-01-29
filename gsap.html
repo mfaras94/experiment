@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVG Scroll Animation with GSAP</title>
+
+<!-- 1️⃣ Include GSAP and ScrollTrigger FIRST -->
+<!-- GSAP core -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+
+<!-- ScrollTrigger plugin -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+
+
+<style>
+  body {
+    height: 150vh; /* enough scroll */
+    display: flex;
+    flex-direction: column;
+  
+    align-items:center;
+    background: #f0f0f0;
+    padding-top: 100px;
+  }
+  svg {
+    width: 783px;
+    height: 364px;
+  }
+</style>
+</head>
+<body>
+
+    <h1>SVG animation</h1>
+    <br>
+<svg viewBox="0 0 783 364">
+  <!-- Background path -->
+  <path id="backgroundPath"
+        d="M782 0.5V111.5C782 120.337 774.837 127.5 766 127.5H539C530.163 127.5 523 134.663 523 143.5V169
+           M547 302H539C530.163 302 523 294.837 523 286V169
+           M523 169H17.5C8.66344 169 1.5 176.163 1.5 185L1.5 312
+           C1.5 320.837 8.66344 328 17.5 328H70
+           C78.8366 328 86 335.163 86 344V363.5"
+        stroke="#A4D4A0" stroke-width="2" fill="none" />
+  
+  <!-- Animated path -->
+  <path id="animatedPath"
+        d="M782 0.5V111.5C782 120.337 774.837 127.5 766 127.5H539C530.163 127.5 523 134.663 523 143.5V169
+           M547 302H539C530.163 302 523 294.837 523 286V169
+           M523 169H17.5C8.66344 169 1.5 176.163 1.5 185L1.5 312
+           C1.5 320.837 8.66344 328 17.5 328H70
+           C78.8366 328 86 335.163 86 344V363.5"
+        stroke="#dcdada" stroke-width="2" fill="none" />
+</svg>
+
+<script>
+  // 2️⃣ Ensure GSAP is available
+  gsap.registerPlugin(ScrollTrigger);
+
+  const path = document.querySelector("#animatedPath");
+  const pathLength = path.getTotalLength();
+
+  // Set dasharray and dashoffset
+  path.style.strokeDasharray = pathLength;
+  path.style.strokeDashoffset = pathLength;
+
+  // Animate path with scroll
+  gsap.to(path, {
+    strokeDashoffset: 0,
+    ease: "none",
+    scrollTrigger: {
+      trigger: "h1",
+      start: "top",
+      end: "+=300px",
+      scrub: true
+    }
+  });
+</script>
+
+</body>
+</html>

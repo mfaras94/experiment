@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVG Scroll Animation Visible</title>
+<style>
+  body {
+    height: 200vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #f0f0f0;
+    padding-top: 100px;
+  }
+
+  svg {
+    width: 783px;
+    height: 364px;
+  }
+
+  /* Background path - bright green */
+  #backgroundPath {
+    fill: none;
+    stroke: #A4D4A0; /* bright green */
+    stroke-width: 2;
+  }
+
+  /* Animated path - darker green for visibility */
+  #animatedPath {
+    fill: none;
+    stroke: rgb(220, 218, 218); /* darker green for contrast */
+    stroke-width: 2;
+    stroke-dasharray: 1343.82;
+    stroke-dashoffset: 0; /* fully visible initially */
+    transition: stroke-dashoffset 0.1s linear;
+  }
+</style>
+</head>
+<body>
+
+<svg viewBox="0 0 783 364">
+  <!-- Background -->
+  <path id="backgroundPath"
+    d="M782 0.5V111.5C782 120.337 774.837 127.5 766 127.5H539C530.163 127.5 523 134.663 523 143.5V169M547 302H539C530.163 302 523 294.837 523 286V169M523 169H17.5C8.66344 169 1.5 176.163 1.5 185L1.5 312C1.5 320.837 8.66344 328 17.5 328H70C78.8366 328 86 335.163 86 344V363.5"
+  />
+
+  <!-- Animated path -->
+  <path id="animatedPath"
+    d="M782 0.5V111.5C782 120.337 774.837 127.5 766 127.5H539C530.163 127.5 523 134.663 523 143.5V169M547 302H539C530.163 302 523 294.837 523 286V169M523 169H17.5C8.66344 169 1.5 176.163 1.5 185L1.5 312C1.5 320.837 8.66344 328 17.5 328H70C78.8366 328 86 335.163 86 344V363.5"
+  />
+</svg>
+
+<script>
+  const path = document.getElementById('animatedPath');
+  const pathLength = path.getTotalLength();
+
+  // Initially fully visible
+  path.style.strokeDasharray = pathLength;
+  path.style.strokeDashoffset = 0;
+
+  let scrollingStarted = false;
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+
+    if (!scrollingStarted && scrollTop > 0) {
+      scrollingStarted = true;
+      path.style.strokeDashoffset = pathLength; // reset to animate
+    }
+
+    if (scrollingStarted) {
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      let scrollPercent = scrollTop / docHeight;
+      if (scrollPercent > 1) scrollPercent = 1;
+      if (scrollPercent < 0) scrollPercent = 0;
+
+      // Animate from top → bottom
+      const drawLength = pathLength * (1 - scrollPercent);
+      path.style.strokeDashoffset = drawLength;
+    }
+  });
+</script>
+
+</body>
+</html>
